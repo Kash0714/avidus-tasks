@@ -15,7 +15,11 @@ const app = express();
 
 // Middleware
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:3000',
+  origin: [
+    'http://localhost:3000',
+    'https://avidus-tasks-718ohfnmh-kash0714s-projects.vercel.app',
+    /\.vercel\.app$/
+  ],
   credentials: true,
 }));
 app.use(express.json());
